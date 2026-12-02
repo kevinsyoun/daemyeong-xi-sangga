@@ -90,7 +90,7 @@ nav a:hover{color:var(--navy);border-bottom-color:var(--gold)}
 .keys div{padding:2px 18px;border-left:1px solid rgba(255,255,255,.22);text-align:center}
 .keys div:first-child{border-left:0}
 .keys b{display:block;font-size:clamp(16px,1.9vw,20px);color:#fff;font-weight:800;letter-spacing:-.02em}
-.keys b small{font-size:.72em;font-weight:700;color:var(--gold-light);margin-left:1px}
+.keys b small{font-size:.72em;font-weight:700;color:var(--gold-light);margin-left:3px}
 .keys span{font-size:11.5px;color:#9FB0C4}
 @media(max-width:520px){
   .keys{display:grid;grid-template-columns:1fr 1fr;gap:12px 0}
@@ -126,23 +126,26 @@ section.box h2 em{font-style:normal;color:var(--teal)}
 .panel{display:none;margin-top:20px}
 .panel.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.plan-grid{display:grid;grid-template-columns:1.45fr .85fr;gap:22px;align-items:start}
-@media(max-width:860px){.plan-grid{grid-template-columns:1fr;gap:16px}}
+.plan-grid{display:block}
 .plan-open{display:block;width:100%;position:relative;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;line-height:0;cursor:zoom-in;text-align:left}
-.plan-open img{display:block;width:100%;height:auto}
+.plan-open img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
 .plan-open .zoom-hint{position:absolute;right:10px;bottom:10px;background:rgba(8,21,39,.82);color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;line-height:1.3;letter-spacing:-.01em}
 .plan-open:hover{border-color:var(--gold)}
-.plan-info{border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;background:linear-gradient(180deg,#fff,#FBFCFD)}
-.pi-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.pi-head b{font-family:"Noto Serif KR",serif;font-size:22px;color:var(--navy);letter-spacing:-.02em}
-.pi-head span{font-size:12.5px;color:var(--muted);font-weight:700}
-.pi-row{display:grid;grid-template-columns:76px 1fr;gap:8px;font-size:14px;margin-bottom:9px}
-.pi-row dt{color:var(--muted);font-size:12.5px;font-weight:700}
-.pi-row dd{margin:0;color:var(--ink);font-weight:700}
-.pi-row dd.p{color:var(--teal);font-size:15.5px;letter-spacing:-.02em}
-.pi-note{font-size:12.8px;color:#6B5320;background:#FDF9F1;border:1px dashed var(--gold);border-radius:9px;padding:9px 11px;margin:12px 0 14px;line-height:1.6}
+.plan-info{display:grid;grid-template-columns:auto auto 1fr auto;gap:20px;align-items:center;margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:linear-gradient(180deg,#fff,#FBFCFD)}
+.pi-head{display:flex;flex-direction:column;gap:2px;padding-right:20px;border-right:1px solid var(--line)}
+.pi-head b{font-family:"Noto Serif KR",serif;font-size:21px;color:var(--navy);letter-spacing:-.02em;line-height:1.1}
+.pi-head span{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.plan-info dl{display:grid;gap:3px}
+.pi-row{display:grid;grid-template-columns:70px 1fr;gap:8px;font-size:14px}
+.pi-row dt{color:var(--muted);font-size:12px;font-weight:700}
+.pi-row dd{margin:0;color:var(--ink);font-weight:700;white-space:nowrap}
+.pi-row dd.p{color:var(--teal);font-size:15px;letter-spacing:-.02em;font-weight:800}
+.pi-note{font-size:12.5px;color:#6B5320;background:#FDF9F1;border:1px dashed var(--gold);border-radius:9px;padding:8px 11px;margin:0;line-height:1.55}
 .pi-note b{color:#4E3A10}
-.plan-info .btn{width:100%}
+@media(max-width:980px){.plan-info{grid-template-columns:1fr;gap:12px;align-items:start}
+  .pi-head{flex-direction:row;align-items:baseline;gap:8px;padding:0 0 10px;border-right:0;border-bottom:1px solid var(--line)}
+  .pi-row{grid-template-columns:64px 1fr}
+  .plan-info .btn{width:100%}}
 .note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:16px}
 .vat-line{margin-top:16px;border:1px dashed var(--gold);background:#FDF9F1;border-radius:10px;padding:12px 14px;font-size:13px;color:#6B5A38;line-height:1.65}
 .vat-line b{color:#4E3A10}
@@ -448,7 +451,7 @@ footer a{color:var(--muted)}
       </div>
     </div>
 
-    <p class="note">※ 표시 금액은 28% 특별할인이 적용된 부가세 포함 분양금액입니다. 도면 이미지 안의 금액은 분양가표 기준 입찰내정가(VAT 포함)로 표기된 값이며, 호실별 잔여 여부와 최종 계약 조건은 분양팀 확인 기준입니다.</p>
+    <p class="note">※ 표시 금액은 28% 특별할인이 적용된 부가세 포함 분양금액입니다. 도면 이미지 안의 금액은 입찰내정가(VAT 포함)로 표기된 값이며, 호실별 잔여 여부와 최종 계약 조건은 분양팀 확인 기준입니다.</p>
     <p class="vat-line"><b>부가세 환급</b> · 건물분 부가세는 일반과세자로 사업자등록 후 매입하면 환급받을 수 있습니다. 과세 유형에 따라 달라지므로 계약 전 세무 상담을 권해드립니다.</p>
   </section>
 
