@@ -45,6 +45,7 @@ button{font:inherit;cursor:pointer;border:0}
 
 /* ---------- top strip ---------- */
 .strip{background:var(--navy-deep);color:#E9EEF5;font-size:12.5px;letter-spacing:.02em}
+@media(max-width:600px){.strip{display:none}}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:38px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .strip strong{color:var(--gold-light);font-weight:700}
 .strip a{text-decoration:none;color:#fff;font-weight:700;white-space:nowrap}
@@ -61,7 +62,7 @@ nav a:hover{color:var(--navy);border-bottom-color:var(--gold)}
 .head-tel{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:8px;white-space:nowrap}
 .head-tel:hover{background:var(--teal)}
 @media(max-width:900px){nav{display:none}}
-@media(max-width:520px){.head-tel span.t{display:none}.head-tel{padding:10px 13px}}
+@media(max-width:520px){.head-tel{padding:10px 12px;font-size:12.5px}}
 
 /* ---------- hero ---------- */
 .hero{
@@ -232,10 +233,12 @@ footer a{color:var(--muted)}
 .float-btn.tel small{display:block;font-size:11px;font-weight:700;opacity:.85;letter-spacing:.02em}
 .float-btn.tel .txt{display:flex;flex-direction:column;line-height:1.25}
 @media(max-width:600px){
-  .floating{right:9px;top:auto;bottom:14px;transform:none;flex-direction:column;gap:8px}
-  .float-btn{padding:10px 14px;font-size:13px}
-  .float-btn .em{font-size:15px}
-  body{padding-bottom:8px}
+  .floating{left:8px;right:8px;bottom:8px;top:auto;transform:none;flex-direction:row;align-items:stretch;gap:8px}
+  .float-btn{flex:1;justify-content:center;border-radius:12px;padding:12px 10px;font-size:14px}
+  .float-btn:hover{transform:none}
+  .float-btn.tel .txt{flex-direction:row;align-items:baseline;gap:6px}
+  .float-btn.tel small{font-size:12.5px;opacity:.9}
+  body{padding-bottom:76px}
 }
 
 /* ---------- modal ---------- */
