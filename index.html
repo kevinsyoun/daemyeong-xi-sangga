@@ -48,7 +48,7 @@ button{font:inherit;cursor:pointer;border:0}
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
 .brand{display:flex;flex-direction:column;text-decoration:none;min-width:0}
-.brand b{font-size:clamp(15px,1.4vw,17.5px);color:var(--navy);letter-spacing:-.03em;white-space:nowrap}
+.brand b{font-size:clamp(15px,1.4vw,17.5px);color:var(--navy);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand span{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:2px}
 nav{display:flex;gap:22px;align-items:center}
 nav a{font-size:14.5px;color:#33465B;text-decoration:none;font-weight:600;padding:6px 0;border-bottom:2px solid transparent}
@@ -56,6 +56,7 @@ nav a:hover{color:var(--navy);border-bottom-color:var(--gold)}
 .head-tel{display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;padding:11px 17px;border-radius:8px;white-space:nowrap}
 .head-tel:hover{background:var(--teal)}
 @media(max-width:900px){nav{display:none}}
+@media(max-width:480px){.head-tel .lbl{display:none}}
 @media(max-width:600px){
   .strip{display:none}
   header .wrap{min-height:56px;gap:10px}
@@ -129,8 +130,12 @@ section.box h2 em{font-style:normal;color:var(--teal)}
 .plan-grid{display:block}
 .plan-open{display:block;width:100%;position:relative;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;line-height:0;cursor:zoom-in;text-align:left}
 .plan-open img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
-.plan-open .zoom-hint{position:absolute;right:10px;bottom:10px;background:rgba(8,21,39,.82);color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;line-height:1.3;letter-spacing:-.01em}
 .plan-open:hover{border-color:var(--gold)}
+.zoom-hint{display:block;text-align:right;font-size:12px;font-weight:700;color:var(--muted);margin:8px 2px 0;letter-spacing:-.01em}
+@media(max-width:600px){
+  .plan-open{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .plan-open img{width:760px;max-width:none;max-height:none}
+}
 .plan-info{display:grid;grid-template-columns:auto auto 1fr auto;gap:20px;align-items:center;margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:linear-gradient(180deg,#fff,#FBFCFD)}
 .pi-head{display:flex;flex-direction:column;gap:2px;padding-right:20px;border-right:1px solid var(--line)}
 .pi-head b{font-family:"Noto Serif KR",serif;font-size:21px;color:var(--navy);letter-spacing:-.02em;line-height:1.1}
@@ -282,7 +287,7 @@ footer a{color:var(--muted)}
       <a href="#points">핵심 포인트</a>
       <a href="#location">오시는 길</a>
     </nav>
-    <a class="head-tel" href="tel:01046987019"><span class="em">📞</span><span class="t">혜택문의 010-4698-7019</span></a>
+    <a class="head-tel" href="tel:01046987019"><span class="em">📞</span><span class="t"><span class="lbl">혜택문의 </span>010-4698-7019</span></a>
   </div>
 </header>
 
@@ -329,8 +334,8 @@ footer a{color:var(--muted)}
       <div class="plan-grid">
         <button class="plan-open" type="button" data-full="assets/plan-201-full.jpg" data-title="201동 호실배치도 · 입찰내정가">
           <img src="assets/plan-201.jpg" alt="201동 상가 호실배치도" width="1000" height="171">
-          <span class="zoom-hint">🔍 눌러서 크게 보기</span>
         </button>
+        <span class="zoom-hint">🔍 도면을 누르면 크게 볼 수 있습니다</span>
         <div class="plan-info">
           <div class="pi-head"><b>201동</b><span>1~6호 · 6호실</span></div>
           <dl style="margin:0">
@@ -347,8 +352,8 @@ footer a{color:var(--muted)}
       <div class="plan-grid">
         <button class="plan-open" type="button" data-full="assets/plan-202-full.jpg" data-title="202동 호실배치도 · 입찰내정가">
           <img src="assets/plan-202.jpg" alt="202동 상가 호실배치도" loading="lazy" width="1000" height="267">
-          <span class="zoom-hint">🔍 눌러서 크게 보기</span>
         </button>
+        <span class="zoom-hint">🔍 도면을 누르면 크게 볼 수 있습니다</span>
         <div class="plan-info">
           <div class="pi-head"><b>202동</b><span>1~12호 · 12호실</span></div>
           <dl style="margin:0">
@@ -365,8 +370,8 @@ footer a{color:var(--muted)}
       <div class="plan-grid">
         <button class="plan-open" type="button" data-full="assets/plan-203-full.jpg" data-title="203동 호실배치도 · 입찰내정가">
           <img src="assets/plan-203.jpg" alt="203동 상가 호실배치도" loading="lazy" width="1000" height="209">
-          <span class="zoom-hint">🔍 눌러서 크게 보기</span>
         </button>
+        <span class="zoom-hint">🔍 도면을 누르면 크게 볼 수 있습니다</span>
         <div class="plan-info">
           <div class="pi-head"><b>203동</b><span>1~6호 · 6호실</span></div>
           <dl style="margin:0">
@@ -383,8 +388,8 @@ footer a{color:var(--muted)}
       <div class="plan-grid">
         <button class="plan-open" type="button" data-full="assets/plan-204-full.jpg" data-title="204동 호실배치도 · 입찰내정가">
           <img src="assets/plan-204.jpg" alt="204동 상가 호실배치도" loading="lazy" width="1000" height="274">
-          <span class="zoom-hint">🔍 눌러서 크게 보기</span>
         </button>
+        <span class="zoom-hint">🔍 도면을 누르면 크게 볼 수 있습니다</span>
         <div class="plan-info">
           <div class="pi-head"><b>204동</b><span>2~8호 · 7호실</span></div>
           <dl style="margin:0">
@@ -401,8 +406,8 @@ footer a{color:var(--muted)}
       <div class="plan-grid">
         <button class="plan-open" type="button" data-full="assets/plan-205-full.jpg" data-title="205동 호실배치도 · 입찰내정가">
           <img src="assets/plan-205.jpg" alt="205동 상가 호실배치도" loading="lazy" width="1000" height="269">
-          <span class="zoom-hint">🔍 눌러서 크게 보기</span>
         </button>
+        <span class="zoom-hint">🔍 도면을 누르면 크게 볼 수 있습니다</span>
         <div class="plan-info">
           <div class="pi-head"><b>205동</b><span>1~5호 · 5호실</span></div>
           <dl style="margin:0">
@@ -419,8 +424,8 @@ footer a{color:var(--muted)}
       <div class="plan-grid">
         <button class="plan-open" type="button" data-full="assets/plan-206-full.jpg" data-title="206동 호실배치도 · 입찰내정가">
           <img src="assets/plan-206.jpg" alt="206동 상가 호실배치도" loading="lazy" width="1000" height="864">
-          <span class="zoom-hint">🔍 눌러서 크게 보기</span>
         </button>
+        <span class="zoom-hint">🔍 도면을 누르면 크게 볼 수 있습니다</span>
         <div class="plan-info">
           <div class="pi-head"><b>206동</b><span>3호 · 1호실</span></div>
           <dl style="margin:0">
@@ -437,8 +442,8 @@ footer a{color:var(--muted)}
       <div class="plan-grid">
         <button class="plan-open" type="button" data-full="assets/plan-207-full.jpg" data-title="207동 호실배치도 · 입찰내정가">
           <img src="assets/plan-207.jpg" alt="207동 상가 호실배치도" loading="lazy" width="993" height="559">
-          <span class="zoom-hint">🔍 눌러서 크게 보기</span>
         </button>
+        <span class="zoom-hint">🔍 도면을 누르면 크게 볼 수 있습니다</span>
         <div class="plan-info">
           <div class="pi-head"><b>207동</b><span>1~2호 · 2호실</span></div>
           <dl style="margin:0">
