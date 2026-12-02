@@ -4,6 +4,11 @@
 figure{margin:0}figcaption{font-size:12px;font-weight:700;color:#0E223D;padding:4px 2px}
 iframe{border:1px solid #bbb;background:#fff;display:block}</style></head>
 <body>
-<figure><figcaption>모바일 414px</figcaption><iframe src="./?p=414" width="414" height="880"></iframe></figure>
-<figure><figcaption>모바일 356px</figcaption><iframe src="./?p=356" width="356" height="880"></iframe></figure>
+<figure><figcaption>모바일 414px</figcaption><iframe id="f1" width="414" height="880"></iframe></figure>
+<figure><figcaption>모바일 356px</figcaption><iframe id="f2" width="356" height="880"></iframe></figure>
+<script>
+var v = (location.search.match(/[?&]v=([^&]+)/) || [])[1] || Date.now();
+document.getElementById('f1').src = './?p=414&v=' + v;
+document.getElementById('f2').src = './?p=356&v=' + v;
+</script>
 </body></html>
