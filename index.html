@@ -124,8 +124,8 @@ section.box h2 em{font-style:normal;color:var(--teal)}
 .tab{flex:none;padding:11px 20px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:#33465B;font-weight:800;font-size:14.5px;letter-spacing:-.02em;transition:.16s}
 .tab:hover{border-color:var(--gold)}
 .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(14,34,61,.18)}
-.panel{display:none;margin-top:20px}
-.panel.on{display:block;animation:fade .25s ease}
+[role="tabpanel"]{display:none;margin-top:20px}
+[role="tabpanel"].on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .plan-grid{display:block}
 .plan-open{display:block;width:100%;position:relative;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;line-height:0;cursor:zoom-in;text-align:left}
