@@ -264,7 +264,10 @@ footer a{color:var(--muted)}
 .lb-stage img{max-width:100%;max-height:calc(100vh - 110px);height:auto;width:auto;background:#fff;border-radius:6px;cursor:zoom-in}
 .lb-stage img.zoom{max-width:none;max-height:none;cursor:zoom-out}
 .lb-stage.zoomed{align-items:flex-start;justify-content:flex-start}
-@media(max-width:600px){.lb-stage img{max-height:calc(100vh - 96px)}}
+@media(max-width:600px){.lb-stage img{max-height:calc(100vh - 96px)}
+  .lb-bar .lb-hint{display:none}
+  .lb-bar b{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -664,8 +667,9 @@ footer a{color:var(--muted)}
   function openLightbox(btn){
     lastFocus = btn;
     lbTitle.textContent = btn.getAttribute('data-title') || '호실배치도';
-    lbImg.classList.remove('zoom');
-    lbStage.classList.remove('zoomed');
+    var small = window.matchMedia('(max-width:600px)').matches;
+    lbImg.classList.toggle('zoom', small);
+    lbStage.classList.toggle('zoomed', small);
     lbImg.src = btn.getAttribute('data-full');
     lbImg.alt = btn.getAttribute('data-title') || '호실배치도';
     lb.classList.add('open');
